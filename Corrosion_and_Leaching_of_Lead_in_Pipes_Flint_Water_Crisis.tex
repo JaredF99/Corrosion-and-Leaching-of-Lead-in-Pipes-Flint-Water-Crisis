@@ -1,0 +1,934 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (11pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 1-inch margins)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=1in,
+  bottom=1in,
+  left=1in,
+  right=1in,
+  headheight=22.5pt,
+  headsep=0.25in,
+  footskip=0.42in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting (Academic Technical Report)
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt plus 1pt}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{alerttint}{HTML}{FEF2F2}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={small,stretch=1.1},
+  skip=6pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{4pt}%
+  {\footnotesize\setstretch{1.08}\parbox{0.96\textwidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=2em,
+  label=\textbullet,
+  topsep=3pt,
+  itemsep=2pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\textcolor{black!70}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\itshape\textcolor{black!70}{Corrosion and Leaching of Lead in Pipes --- Flint Water Crisis}}
+  \fancyhead[R]{\small\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Numbered Section Headings & Table of Contents
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\usepackage{tocloft}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{accentnavy}}
+  {\thesection}{0.65em}{}[\nopagebreak\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Table of Contents styling
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\normalfont\large\bfseries\color{accentnavy}}
+\renewcommand{\cftaftertoctitle}{\par\nopagebreak\vspace{2pt}{\color{rulegray}\hrule height 0.5pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalfont\bfseries\small}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries\small}
+\renewcommand{\cftsubsecfont}{\normalfont\small}
+\renewcommand{\cftsubsecpagefont}{\normalfont\small}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{2.5pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Helper environment for hanging-indent APA references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \small\setstretch{1.12}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{5pt plus 1pt}%
+  \everypar{\hangindent=1.8em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Corrosion and Leaching of Lead in Pipes: Transport Phenomena Modeling of the Flint Water Crisis}
+\author{Jared W. Fleischer}
+\date{September 26, 2020}
+
+\begin{document}
+
+% ==========================================================================
+% FRONT MATTER: TITLE PAGE
+% ==========================================================================
+\pagenumbering{roman}
+\begin{titlepage}
+  \vspace*{0.4in}
+  \begin{center}
+    {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Chemical Engineering Transport Phenomena Technical Report}\par}
+    \vspace{0.18in}
+    {\color{accentnavy}\rule{\textwidth}{1.2pt}\par}
+    \vspace{0.28in}
+
+    {\LARGE\bfseries\color{accentnavy} Corrosion and Leaching of Lead in Pipes:\\Transport Phenomena Modeling of the\\Flint Water Crisis\par}
+
+    \vspace{0.26in}
+    {\color{rulegray}\rule{0.45\textwidth}{0.6pt}\par}
+    \vspace{0.28in}
+
+    {\large\bfseries Jared W. Fleischer\par}
+    \vspace{0.12in}
+    {\normalsize
+      Kettering University Department of Chemical Engineering\\[0.14in]
+      September 26, 2020\par}
+  \end{center}
+
+  \vfill
+
+  \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+  \vspace{0.12in}
+  \noindent{\normalsize\bfseries\color{accentnavy} Author Note}\par
+  \vspace{0.06in}
+  {\small\setstretch{1.15}\noindent This chemical engineering transport phenomena report examines the institutional, electrochemical, and mass-transfer mechanisms governing lead dissolution and transport from municipal lead service lines during the Flint, Michigan water crisis, developed in CHME~420 in the Department of Chemical Engineering and Materials Science at Kettering University. Sincere gratitude is extended to Dr. Susan Farhat, Associate Professor of Chemical Engineering at Kettering University, for her guidance and feedback throughout the development of this report. Special recognition is extended to Terese M. Olson and colleagues for their forensic physical characterization of exhumed Flint lead service lines, D. van der Leer and colleagues for establishing analytical plumbosolvency diffusion and hydrodynamic pipe-flushing models, and R. Byron Bird, Warren E. Stewart, and Edwin N. Lightfoot, whose species continuity formulations provide the mathematical foundation for the Cartesian and cylindrical transport cases evaluated herein.\par}
+  \vspace*{0.2in}
+\end{titlepage}
+
+% ==========================================================================
+% FRONT MATTER: ABSTRACT & TABLE OF CONTENTS
+% ==========================================================================
+\pagestyle{frontmatter}
+\setcounter{page}{2}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+\noindent This report investigates the municipal, electrochemical, and mass-transfer mechanisms underlying lead contamination during the Flint Water Crisis and formulates mathematical transport models to characterize dissolved lead profiles within residential lead service lines (LSLs). Historically, following severe fiscal distress and state-appointed emergency management, the City of Flint transitioned its municipal water supply on April~25, 2014 from pre-treated Detroit Water and Sewerage Department (DWSD) Lake Huron water to the Flint River while investing only $\$4\ \mathrm{million}$ in plant upgrades and omitting orthophosphate corrosion inhibitors. Without orthophosphate passivation, elevated chloride and dissolved oxygen levels dissolved protective mineral scales, leached soluble $\mathrm{Pb^{2+}}$ from aging LSLs, and corroded cast-iron mains—depleting free chlorine residuals, triggering coliform outbreaks and trihalomethane byproducts, and doubling elevated pediatric blood-lead incidence before citizen-science sampling forced an emergency return to Lake Huron water in October~2015. Building upon literature stagnation models (exponential plumbosolvency kinetics and transient radial Bessel-series diffusion) and coupled Navier--Stokes pipe-flow models, steady-state species continuity equations were formulated across four coordinate and flow configurations (Cases~1--4) parameterized for Class~XL and Class~L commercial lead pipes ($\frac{3}{4}\text{-in}$ and $1\frac{1}{2}\text{-in}$ inner diameters; $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$), exhumed Flint LSL lengths ($6.5 \pm 3.6\ \mathrm{m}$, spanning $2.9$--$10.1\ \mathrm{m}$), aqueous lead diffusivity ($\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$), and baseline residential demand ($200\ \mathrm{gal/day} = 8.76 \times 10^{-6}\ \mathrm{m^3/s}$; mean velocity $v_x = 0.0307\ \mathrm{m/s}$ in a $\frac{3}{4}\text{-in}$ line). Whereas steady-state cylindrical formulations face a centerline logarithmic singularity under stagnation (Case~2) and require non-elementary Graetz--L\'ev\^eque eigenfunction expansions under axial flow (Case~4), Cartesian formulations yield closed-form linear stagnant profiles (Case~1) and complementary error-function concentration boundary layers (Case~3). Under baseline convective--diffusive flow ($\mathrm{Pe}_m = 1.31 \times 10^6$), dissolved lead is confined to a thin near-wall boundary layer ($\delta_c \lesssim 1.5\ \mathrm{mm}$) that thickens with axial pipe length $x$ and molecular diffusivity $\mathcal{D}_{AB}$ but thins steeply as flow velocity increases from $0.001$ to $0.10\ \mathrm{m/s}$.
+
+\vspace{6pt}
+\noindent\textbf{\textit{Keywords:}} Flint Water Crisis, lead service lines, plumbosolvency, orthophosphate passivation, mass transfer, Fickian diffusion, convective--diffusive boundary layer, species continuity, Graetz--L\'ev\^eque problem
+
+\clearpage
+{\singlespacing
+\tocloftpagestyle{frontmatter}
+\tableofcontents
+}
+\clearpage
+
+% ==========================================================================
+% MAIN BODY
+% ==========================================================================
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% ==========================================================================
+% 1. INTRODUCTION AND HISTORICAL CONTEXT
+% ==========================================================================
+\section{Introduction and Historical Context}
+
+Protecting public health through reliable, chemically stable drinking-water infrastructure is a foundational obligation of municipal engineering and civil governance. The catastrophic failure of that obligation during the Flint Water Crisis in Flint, Michigan illustrates how fiscal austerity, regulatory oversight failures, and the omission of fundamental corrosion-control chemistry can rapidly destabilize aging water distribution networks. When municipal water sourcing was switched to the inadequately treated Flint River in April~2014, corrosive water stripped protective mineral scales from interior pipe walls, mobilizing toxic lead into residential tap water and causing widespread lead exposure alongside dermatological, microbial, and disinfection-byproduct health hazards (Pauli, 2019; Torrice, 2016). To contextualize the physical transport phenomena governing pipe leaching, this report first traces the institutional and engineering decisions that precipitated the Flint Water Crisis, reviews the electrochemistry and literature models of plumbosolvency, and then develops and evaluates four steady-state species-continuity transport models for Flint lead service lines (LSLs).
+
+\subsection{Municipal Fiscal Distress and Emergency Management}
+
+Although the root causes of the Flint Water Crisis encompass decades of industrial disinvestment, population loss, and structural inequities following the restructuring of the regional automotive industry in the 1960s, the proximate administrative mechanism enabling the water-source switch was Michigan's state emergency management framework (Hammer, 2016; Pauli, 2019). State intervention in distressed municipal governments began under Michigan's Local Government Fiscal Responsibility Act (Public Act~101 of 1988), which authorized the state to appoint an emergency financial manager to municipalities experiencing severe fiscal deficits. Once appointed, an emergency manager assumed unilateral authority over municipal budgets and expenditures.
+
+From a governance standpoint, state lawmakers justified emergency management on the premise that locally elected officials face electoral incentives to preserve public services and municipal contracts even when tax revenues cannot sustain them. Because state-appointed emergency managers (EMs) are accountable to the state executive rather than local constituents, their primary statutory mandate was rapid deficit elimination through aggressive cost cutting. Subsequent statutory expansions under Public Act~4 of 2011 and Public Act~436 of 2012 broadened EM powers beyond fiscal accounting to encompass virtually all operational, contractual, and infrastructure decisions, effectively superseding locally elected mayors and city councils (Pauli, 2019).
+
+Flint's vulnerability to emergency receivership intensified sharply during the 2008 housing and financial crisis. Between 2006 and 2012, collapsing property values reduced Flint's municipal tax revenue by $39\%$. Simultaneously, reductions in Michigan's statutory state revenue sharing withheld approximately $\$55\ \mathrm{million}$ in municipal funding from Flint between 2002 and 2014. By 2011, the city operated under a $\$25\ \mathrm{million}$ general-fund deficit—projected to persist until 2030 after incurring an additional $\$12\ \mathrm{million}$ in accumulated debt—prompting renewed state appointment of emergency managers tasked with reducing municipal operating expenses (Pauli, 2019).
+
+\subsection{Evaluation of Regional Water Supply Alternatives}
+
+Among the largest recurring expenditures scrutinized by Flint officials was wholesale treated water purchased from the Detroit Water and Sewerage Department (DWSD). Since 1967, DWSD had supplied Flint with fully treated, corrosion-inhibited drinking water drawn from Lake Huron and the Detroit River (Pauli, 2019). Despite being DWSD's largest suburban wholesale customer—accounting for nearly $5\%$ of total system purchases—Flint held no voting representation on the Detroit Board of Water Commissioners and faced sustained wholesale rate increases averaging nearly $11\%$ per year after 2000 (Pauli, 2019). Seeking long-term cost relief, city and county officials commissioned two engineering feasibility studies prepared jointly by Lockwood, Andrews \& Newnam, Inc. (LAN) and Rowe Engineering, Inc.
+
+The first study, completed in September~2009, evaluated constructing a new regional raw-water transmission pipeline from Lake Huron governed by the Karegnondi Water Authority (KWA; Lockwood, Andrews \& Newnam \& Rowe Professional Services Company, 2009). The report noted that remaining with DWSD and building the KWA pipeline would both entail substantial capital commitments: KWA required upfront capital to construct intake, pumping, and pipeline infrastructure, whereas DWSD sought customer-funded capital for rehabilitation and expansion of aging metropolitan mains. Under the KWA regional partnership, however, incorporating neighboring Genesee, Lapeer, and Sanilac Counties expanded the customer base sharing fixed capital costs, yielding a projected unit rate advantage of $\$20.00$ relative to projected DWSD wholesale charges alongside regional construction employment and long-term debt-service savings (Lockwood, Andrews \& Newnam \& Rowe Professional Services Company, 2009).
+
+In July~2011—shortly before Flint re-entered state emergency management—LAN and Rowe Engineering completed a second study assessing whether the local Flint River could serve as a permanent or interim municipal water source and estimating the necessary upgrades to the dormant Flint Water Treatment Plant (WTP; Lockwood, Andrews \& Newnam \& Rowe Engineering, 2011). The consultants concluded that although Flint River water was substantially harder and more chemically variable to treat than Lake Huron water, full-scale treatment was technically feasible provided roughly $\$60\ \mathrm{million}$ in capital improvements were executed: $\$50\ \mathrm{million}$ to modernize the Flint WTP's filtration, softening, chemical-feed, and hydraulic output systems, plus $\$10\ \mathrm{million}$ to remove river dams impairing flow quality (Lockwood, Andrews \& Newnam \& Rowe Engineering, 2011). Crucially, the 2011 engineering report explicitly specified dosing phosphate corrosion inhibitors during treatment to maintain internal pipe passivation and prevent metal leaching.
+
+\subsection{Transition to the Flint River and Treatment Deficiencies}
+
+Under renewed emergency management, local union and council opposition to austerity cuts was bypassed, yet both municipal leaders and state appointees initially converged on the KWA Lake Huron pipeline as a long-term strategy. Internal correspondence in January~2012 documented alignment among re-elected Mayor Dayne Walling, Emergency Manager Michael Brown, and officials in the Michigan Department of Environmental Quality (MDEQ) regarding a staged transition to KWA (Hammer, 2016; Pauli, 2019). In February~2013, however, an independent state-commissioned review by engineering firm Tucker, Young, Jackson, Tull, Inc. (TYJT) questioned KWA's cost assumptions and suggested that purchasing reduced volumes of DWSD water blended with treated Flint River water would be less expensive. To counter the TYJT findings and preserve momentum toward KWA, Emergency Manager Ed Kurtz (appointed in August~2012) retained Rowe Engineering to re-evaluate minimum Flint WTP upgrade costs; the revised scope reduced estimated plant upgrades from $\$50\ \mathrm{million}$ to $\$25\ \mathrm{million}$, facilitating state approval of KWA participation (Hammer, 2016).
+
+On March~25, 2013, the Flint City Council voted $7\text{--}1$ to join the KWA pipeline project under the assumption that Flint would continue receiving treated DWSD water until KWA pipeline construction finished. Just over three weeks later, on April~17, 2013, DWSD notified EM Kurtz that it would terminate Flint's wholesale water contract effective one year later, in April~2014 (Pauli, 2019). Rather than negotiating a short-term interim purchase agreement with DWSD, EM Kurtz and state officials elected to reactivate the Flint WTP using the Flint River as an interim primary water source. That transition took effect on April~25, 2014.
+
+Despite the 2011 and 2013 engineering assessments recommending $\$50\text{--}\$60\ \mathrm{million}$ (or at minimum $\$25\ \mathrm{million}$) in treatment upgrades, officials invested only approximately $\$4\ \mathrm{million}$ in rapid plant modifications prior to startup, leaving the understaffed facility ill-equipped to manage the river's seasonal organic load and high chloride corrosivity (Pauli, 2019). Most consequential for distribution piping, officials omitted orthophosphate corrosion-control dosing entirely, adopting a ``wait-and-see'' monitoring posture under a misinterpretation of the federal Lead and Copper Rule (Pauli, 2019; Torrice, 2016). Between August and September~2014, fecal and total coliform detections forced multiple boil-water advisories as residents reported skin rashes, hair loss, and gastrointestinal illness. Plant operators attempted to suppress bacterial regrowth by elevating chlorine disinfection dosages, which reacted with elevated natural organic matter in the river water to generate excessive total trihalomethanes (TTHMs)—regulated carcinogenic disinfection byproducts. Although MDEQ personnel recognized the TTHM exceedances in late 2014, regulatory compliance windows under the Safe Drinking Water Act permitted up to nine months before mandatory public violation notices were issued while operational adjustments were attempted (Pauli, 2019).
+
+\subsection{Citizen Science, Public Health Response, and Infrastructure Remediation}
+
+Continued official assurances that Flint tap water was safe prompted residents to organize grassroots water-quality coalitions demanding either reconnection to DWSD or immediate corrosion-control remediation—requests repeatedly rejected by emergency managers citing municipal budget constraints (Pauli, 2019). In 2015, Flint residents partnered with environmental engineering professor Dr.~Marc Edwards and his research team at Virginia Tech to conduct independent citywide residential tap-water sampling. Earlier MDEQ compliance sampling had obscured lead hazards through non-standard collection practices, including instructing residents to pre-flush taps for $20\ \mathrm{min}$ on the prior evening and collecting samples at low flow into narrow-orifice bottles that minimized particulate lead capture (Pauli, 2019). Using standardized first-draw sampling kits across hundreds of Flint homes, the resident--Virginia Tech team announced in September~2015 that residential tap lead concentrations systematically exceeded the $15\ \mathrm{ppb}$ ($\mu\mathrm{g/L}$) action level established by the U.S. Environmental Protection Agency (EPA) Lead and Copper Rule (Pauli, 2019; Torrice, 2016).
+
+Independent clinical evidence soon corroborated the chemical measurements: on September~24, 2015, pediatrician Dr.~Mona Hanna-Attisha and researchers at Hurley Medical Center demonstrated that the proportion of Flint children exhibiting elevated blood-lead levels ($\ge 5\ \mu\mathrm{g/dL}$) had roughly doubled following the April~2014 water switch (Pauli, 2019; Torrice, 2016). Confronted with convergent environmental and epidemiological proof, the State of Michigan declared a public health emergency, authorized $\$12\ \mathrm{million}$ in immediate reconnection assistance, and switched Flint back to Lake Huron water supplied via DWSD in October~2015 (Pauli, 2019).
+
+More than six years after the initial switch, Flint remained on treated Lake Huron water (via the Great Lakes Water Authority), substantially stabilizing bulk water chemistry compared to the untreated Flint River. Nevertheless, severe damage to interior pipe scales required physical replacement of lead and galvanized service lines across the city. Under the FAST Start pipe-replacement initiative, municipal crews excavated and inspected more than $25{,}000$ residential service lines and replaced approximately $85\%$ of identified lead and galvanized piping by April~2020, though remediation in low-income neighborhoods and restoration of public trust in municipal water governance remained ongoing challenges (Winchester \& Ainsworth, 2020).
+
+\FloatBarrier
+
+% ==========================================================================
+% 2. ELECTROCHEMICAL CORROSION AND LITERATURE TRANSPORT MODELS
+% ==========================================================================
+\section{Electrochemical Corrosion and Literature Transport Models}
+
+\subsection{Physicochemical Drivers of Drinking-Water Pipe Corrosion}
+
+In municipal drinking-water distribution systems, internal pipe corrosion comprises coupled electrochemical, mineral-dissolution, and mechanical degradation reactions among the bulk aqueous phase, interior metallic pipe walls, and authigenic mineral scales (National Research Council, 2006). For lead service lines, lead mobilization occurs primarily through anodic oxidation of metallic lead ($\mathrm{Pb^0 \rightarrow Pb^{2+} + 2e^-}$) and chemical dissolution of Pb(II)/Pb(IV) carbonate and oxide corrosion scales on the inner pipe wall (Olson et al., 2017; Torrice, 2016). While all metallic conduits corrode at finite rates, the kinetics and equilibrium extent of metal release depend strongly on seven interdependent water-quality and hydraulic parameters (National Research Council, 2006):
+\begin{itemize}
+  \item \textbf{Aqueous pH and Alkalinity:} Strongly acidic waters ($\mathrm{pH} < 6.5$) accelerate proton-promoted metal dissolution and destabilize carbonate passivation films, whereas excessively alkaline conditions ($\mathrm{pH} > 9.5$--$10$) can solubilize amphoteric lead hydroxo complexes; buffered moderate alkalinity ($\mathrm{pH}\ 7.5$--$8.5$) generally favors protective scale stability.
+  \item \textbf{Hydraulic Flow Rate and Shear Stress:} Excessive flow velocities generate high wall shear stresses that mechanically scour protective mineral scales (erosion--corrosion) and thin diffusive mass-transfer boundary layers, whereas prolonged stagnation allows dissolved lead to accumulate toward thermodynamic saturation.
+  \item \textbf{Water Temperature:} Elevated temperatures accelerate electrochemical oxidation kinetics via the Arrhenius relation and increase liquid-phase ionic diffusivity ($\mathcal{D}_{AB} \propto T / \mu$), directly enhancing wall-to-bulk mass transfer.
+  \item \textbf{Dissolved Gases ($\mathrm{O_2}$ and $\mathrm{CO_2}$):} Dissolved molecular oxygen serves as a primary cathodic electron acceptor ($\frac{1}{2}\mathrm{O_2} + \mathrm{H_2O} + 2e^- \rightarrow 2\mathrm{OH^-}$) driving metallic lead oxidation, while dissolved $\mathrm{CO_2}$ forms carbonic acid, depressing local pH and shifting lead carbonate equilibria.
+  \item \textbf{Dissolved Electrolytes (Chlorides and Sulfates):} Elevated ionic strength increases electrical conductivity between anodic and cathodic surface sites; in particular, a high chloride-to-sulfate mass ratio (CSMR) promotes soluble lead--chloride complexation and galvanic pitting when lead lines connect to copper plumbing.
+  \item \textbf{Microbiologically Influenced Corrosion (MIC):} Biofilm-forming sulfate-reducing, iron-oxidizing, and acid-producing bacteria establish localized differential-aeration cells and acidic sub-deposit microenvironments that accelerate localized metal attack.
+  \item \textbf{Suspended Particulate Solids:} Entrained sand, silt, and detached iron-oxide rust particulates abrade passivating films during high-velocity draws and settle during low-flow periods to promote under-deposit corrosion.
+\end{itemize}
+
+\subsection{Passivation Breakdown and Iron--Chlorine Reactions in Flint}
+
+The coupled chemical failure across Flint's lead and cast-iron piping network is illustrated schematically in Figure~\ref{fig:flint_corrosion} (Torrice, 2016). Under decades of treated DWSD Lake Huron water service, continuous dosing of orthophosphate ($\mathrm{PO_4^{3-}}$) corrosion inhibitor maintained a dense, low-solubility lead(II) orthophosphate passivation crust—predominantly hydroxypyromorphite, $\mathrm{Pb_5(PO_4)_3OH}$, alongside hydrocerussite, $\mathrm{Pb_3(CO_3)_2(OH)_2}$—along the inner pipe wall. Because this mineral barrier isolated metallic lead and iron from dissolved oxidants, metal leaching remained minimal and free chlorine ($\mathrm{Cl_2}/\mathrm{HOCl}$) disinfectant residuals remained stable throughout the distribution network (Torrice, 2016).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{transport_fig01_flint_corrosion.png}
+  \caption{Chemical Mechanism of Passivation Breakdown, Lead Leaching, and Iron Corrosion in Flint Piping}
+  \label{fig:flint_corrosion}
+  \fignote{Comparison of passivated pipe interiors under orthophosphate-treated Detroit water (left) versus scale dissolution, $\mathrm{O_2}$-driven $\mathrm{Pb^{2+}}$ leaching in lead service lines (center), and $\mathrm{Fe^{2+}}$ oxidation coupled with $\mathrm{Cl_2}$ disinfectant depletion in unlined cast-iron water mains (right) following the April~2014 switch to Flint River water. From Torrice (2016).}
+\end{figure}
+
+When Flint switched to uninhibited Flint River water—whose chloride concentration was exacerbated by road-salt runoff and ferric chloride ($\mathrm{FeCl_3}$) coagulant addition at the WTP—the absence of dissolved orthophosphate shifted mineral-scale equilibria toward dissolution (Olson et al., 2017; Torrice, 2016). Forensic scanning electron microscopy and elemental mapping of ten exhumed Flint LSLs later confirmed that the interior scale developed a porous, lead-depleted ``Swiss cheese'' morphology, releasing an average of $18\ \mathrm{g}$ of lead per service line over the 17-month crisis period (Olson et al., 2017). Once protective scales sloughed off, dissolved $\mathrm{O_2}$ and free chlorine oxidized exposed metallic lead directly into soluble $\mathrm{Pb^{2+}}$ ions (Figure~\ref{fig:flint_corrosion}, center). Simultaneously, exposed unlined cast-iron distribution mains oxidized to $\mathrm{Fe^{2+}}$ and $\mathrm{Fe^{3+}}$ oxyhydroxides, chemically reducing free $\mathrm{Cl_2}$ disinfectant to $\mathrm{Cl^-}$ ions—which both fostered bacterial proliferation and produced the characteristic rusty-orange tap water observed across Flint households (Figure~\ref{fig:flint_corrosion}, right; Torrice, 2016).
+
+\subsection{Stagnant Plumbosolvency and Radial Diffusion Models}
+
+Quantitative mathematical models of lead release in drinking-water piping generally combine stagnant radial dissolution/diffusion formulations with axial hydrodynamic transport formulations (van der Leer et al., 2002). The simplest empirical formulation used by water utilities is the \textit{Exponential Model}, which treats net wall-to-water lead mass transfer during zero-flow stagnation as a first-order approach toward an effective equilibrium plumbosolvency concentration $E$ ($\mu\mathrm{g/L}$) governed by an initial surface mass-transfer rate $M$ ($\mu\mathrm{g/(m^2\cdot s)}$). Together, $M$ and $E$ characterize the plumbosolvency of a specific water--pipe pair and can be calibrated in laboratory stagnation cells (van der Leer et al., 2002).
+
+% Note: Restored fraction bars and negative decay exponent flattened in the original .docx transcription
+% ("S = AMVE - cE" and "c = E - (E - c0)*exp(AMT/VE)") per van der Leer et al. (2002), Eqs. 1-2,
+% and corrected internal pipe surface area units from m to m^2 and volumetric source rate units to ug/(L*s).
+Under zero-flow conditions, the volumetric rate of lead entering the water column per unit time, $S$ ($\mu\mathrm{g/(L\cdot s)}$), across internal pipe wall area $A$ ($\mathrm{m^2}$) enclosing water volume $V$ ($\mathrm{L}$) at instantaneous bulk lead concentration $c$ ($\mu\mathrm{g/L}$) is expressed as (van der Leer et al., 2002)
+\begin{equation}\label{eq:exp_source}
+  S = \frac{dc}{dt} = \frac{AM}{V}\!\left(\frac{E - c}{E}\right).
+\end{equation}
+Separating variables and integrating Equation~\eqref{eq:exp_source} from an initial concentration $c(0) = c_0$ over a stagnation period $T$ ($\mathrm{s}$) isolates $c(T)$:
+\begin{equation}\label{eq:exp_conc}
+  c(T) = E - \left(E - c_0\right)\exp\!\left(-\frac{AMT}{VE}\right).
+\end{equation}
+When $M$, $E$, and pipe geometry ($A/V = 2 / [1{,}000\,r_0]$ for a cylindrical pipe of inner radius $r_0$ in meters) are known, Equation~\eqref{eq:exp_conc} predicts asymptotic saturation curves during overnight household stagnation, as illustrated for low, moderate, and high plumbosolvency regimes in Figure~\ref{fig:stagnation_curves}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig02_stagnation_curves.pdf}
+  \caption{Lead Stagnation Concentration Curves Predicted by the Exponential Plumbosolvency Model}
+  \label{fig:stagnation_curves}
+  \fignote{Bulk lead concentration $c(T)$ as a function of stagnation period $T$ from Equation~\eqref{eq:exp_conc} ($c_0 = 0$) for low ($E = 30\ \mu\mathrm{g/L}$), moderate ($E = 150\ \mu\mathrm{g/L}$), and high ($E = 300\ \mu\mathrm{g/L}$) plumbosolvency waters. Adapted from van der Leer et al. (2002).}
+\end{figure}
+
+While the Exponential Model lumps radial gradients into a single cross-sectional bulk concentration, mechanistic transport modeling resolves spatial concentration gradients across the pipe lumen via the three-dimensional cylindrical advection--diffusion equation. Expressing dissolved lead concentration $c(x, r, \theta, t)$ in axial ($x$), radial ($r$), and azimuthal ($\theta$) coordinates with corresponding fluid velocity components $(u, v, w)$ and molecular diffusion coefficient $D$ ($\mathrm{m^2/s}$) gives (van der Leer et al., 2002)
+\begin{equation}\label{eq:3d_adv_diff}
+  \frac{\partial c}{\partial t} + u\frac{\partial c}{\partial x} + v\frac{\partial c}{\partial r} + \frac{w}{r}\frac{\partial c}{\partial \theta}
+  = D\!\left(\frac{\partial^2 c}{\partial x^2} + \frac{\partial^2 c}{\partial r^2} + \frac{1}{r}\frac{\partial c}{\partial r} + \frac{1}{r^2}\frac{\partial^2 c}{\partial \theta^2}\right).
+\end{equation}
+During quiescent stagnation ($\mathbf{u} = \mathbf{0}$) in an axisymmetric, axially uniform pipe ($\partial c/\partial \theta = \partial c/\partial x = 0$), Equation~\eqref{eq:3d_adv_diff} reduces to one-dimensional transient Fickian radial diffusion:
+\begin{equation}\label{eq:1d_rad_diff}
+  \frac{\partial c}{\partial t} = D\!\left(\frac{\partial^2 c}{\partial r^2} + \frac{1}{r}\frac{\partial c}{\partial r}\right).
+\end{equation}
+Assuming instantaneous wall-film equilibrium at the inner pipe radius $r = r_0$ and an arbitrary initial radial concentration distribution $f(r)$ across the lumen yields the boundary and initial conditions
+\begin{equation}\label{eq:rad_bcs}
+  c(r_0, t) = c_0 = E \quad \text{for } t > 0\,, \qquad
+  c(r, 0) = f(r) \quad \text{for } 0 \le r < r_0\,.
+\end{equation}
+When comparing radially resolved profiles against bulk water samples, the cross-sectional area-weighted mean concentration $c_{\mathrm{avg}}$ across total lumen area $A = \pi r_0^2$ discretized into $n$ concentric annuli of area $a_j$ and nodal mean concentration $\bar{c}_j$ ($j = 1, \dots, n$, bounded by nodes $j-1$ and $j$) is evaluated as (van der Leer et al., 2002)
+\begin{equation}\label{eq:annular_avg}
+  c_{\mathrm{avg}} = \frac{1}{A}\sum_{j=1}^{n} a_j \bar{c}_j\,,
+\end{equation}
+which converges toward $E$ as $t \to \infty$. Solving Equation~\eqref{eq:1d_rad_diff} subject to Equation~\eqref{eq:rad_bcs} via separation of variables yields the exact Fourier--Bessel series solution (van der Leer et al., 2002):
+\begin{multline}\label{eq:bessel_sol}
+  c(r,t) = c_0\!\left[1 - \frac{2}{r_0}\sum_{n=1}^{\infty} \frac{1}{\alpha_n}\frac{J_0(r\alpha_n)}{J_1(r_0\alpha_n)}\exp\!\left(-D\alpha_n^2 t\right)\right] \\
+  + \frac{2}{r_0^2}\sum_{n=1}^{\infty} \exp\!\left(-D\alpha_n^2 t\right)\frac{J_0(r\alpha_n)}{J_1^2(r_0\alpha_n)}\int_{0}^{r_0} r f(r) J_0(r\alpha_n)\,dr\,,
+\end{multline}
+where $J_0$ and $J_1$ denote Bessel functions of the first kind of orders zero and one, respectively, and $\alpha_n$ ($n = 1, 2, \dots$) are the positive roots satisfying $J_0(r_0\alpha_n) = 0$.
+
+Figure~\ref{fig:bessel_stagnation} depicts the radial concentration profiles generated by Equation~\eqref{eq:bessel_sol} for initially lead-free water ($f(r) = 0$, $c_0 = 150\ \mu\mathrm{g/L}$) over stagnation intervals from $30\ \mathrm{min}$ to $6\ \mathrm{h}$. Steep near-wall gradients relax progressively inward as dissolved lead diffuses toward the pipe centerline ($r = 0$). Least-squares calibration of the radially averaged analytical Bessel solution against experimental lead-pipe stagnation data yields close agreement at an effective diffusivity of $D = 3.55 \times 10^{-10}\ \mathrm{m^2/s}$ (Figure~\ref{fig:diffusion_validation}), confirming that molecular diffusion accurately governs stagnant plumbosolvency kinetics (van der Leer et al., 2002).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{transport_fig03_bessel_stagnation.pdf}
+  \caption{Analytical Radial Lead Concentration Profiles Across a Pipe Cross-Section During Stagnation}
+  \label{fig:bessel_stagnation}
+  \fignote{Time evolution of $c(r,t)$ from $t = 30\ \mathrm{min}$ to $t = 6\ \mathrm{h}$ computed via the Fourier--Bessel analytical solution in Equation~\eqref{eq:bessel_sol} ($c_0 = E = 150\ \mu\mathrm{g/L}$, $f(r) = 0$). Adapted from van der Leer et al. (2002).}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig04_diffusion_validation.pdf}
+  \caption{Validation of the Analytical Radial Diffusion Model Against Experimental Stagnation Averages}
+  \label{fig:diffusion_validation}
+  \fignote{Least-squares curve fit of the cross-sectionally averaged Bessel diffusion solution ($D = 3.55 \times 10^{-10}\ \mathrm{m^2/s}$) to experimental stagnation averages over $66\ \mathrm{h}$. Adapted from van der Leer et al. (2002).}
+\end{figure}
+
+\subsection{Coupled Hydrodynamic and Convective Mass-Transfer Models}
+
+Once a household fixture is opened, stagnant lead-enriched water is convected axially along the service line and internal plumbing toward the tap (van der Leer et al., 2002). Predicting concentration transients during draw events requires coupling species mass transfer with pipe hydrodynamics governed by the axisymmetric incompressible Navier--Stokes momentum equations in cylindrical coordinates $(x, r)$ (assuming $\partial/\partial\theta = 0$ and zero swirl $w = 0$):
+\begin{align}
+  \rho\!\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial r}\right)
+  &= -\frac{\partial p}{\partial x} + \mu\!\left(\frac{\partial^2 u}{\partial x^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{\partial^2 u}{\partial r^2}\right), \label{eq:ns_axial} \\
+  \rho\!\left(\frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial r}\right)
+  &= -\frac{\partial p}{\partial r} + \mu\!\left(\frac{\partial^2 v}{\partial x^2} + \frac{1}{r}\frac{\partial v}{\partial r} + \frac{\partial^2 v}{\partial r^2}\right), \label{eq:ns_radial}
+\end{align}
+where $\rho$ is water density ($\mathrm{kg/m^3}$), $p$ is static pressure ($\mathrm{Pa}$), and $\mu$ is dynamic viscosity ($\mathrm{Pa\cdot s}$); note that the simplified radial viscous operator in Equation~\eqref{eq:ns_radial} follows the notation of van der Leer et al. (2002), where $-v/r^2$ vanishes identically in fully developed unidirectional pipe flow ($v = 0$). When the one-dimensional plug-flow approximation ($u = \bar{u}$) is coupled directly with the Exponential Model source term $S$ from Equation~\eqref{eq:exp_source}, the axial mass-conservation PDE reduces to (van der Leer et al., 2002)
+\begin{equation}\label{eq:plug_source_pde}
+  \frac{\partial c}{\partial t} + u\frac{\partial c}{\partial x} = S\,.
+\end{equation}
+
+Crucially, tap-water concentration histories depend strongly on the hydrodynamic flow regime characterized by the pipe Reynolds number, $\mathrm{Re} = \rho \bar{u} D_{\mathrm{in}} / \mu$. Laminar flow ($\mathrm{Re} < 2{,}000$) exhibits a parabolic Hagen--Poiseuille velocity profile ($u_{\max} = 2\bar{u}$), whereas fully turbulent flow ($\mathrm{Re} > 4{,}000$—frequently estimated near $\mathrm{Re} \approx 8{,}000$ during brisk residential tap openings) exhibits a blunted core velocity profile with steep near-wall shear, approaching idealized uniform plug flow (Figure~\ref{fig:flow_regimes}; van der Leer et al., 2002).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{transport_fig05_flow_regimes.pdf}
+  \caption{Axial Velocity Profiles Across Cylindrical Pipes for Plug, Laminar, and Turbulent Regimes}
+  \label{fig:flow_regimes}
+  \fignote{Comparison of idealized uniform plug flow, parabolic laminar Hagen--Poiseuille flow ($\mathrm{Re} < 2{,}000$), and blunted turbulent flow ($\mathrm{Re} > 4{,}000$). Adapted from van der Leer et al. (2002).}
+\end{figure}
+
+As shown in Figure~\ref{fig:tap_flushing_regimes}, when flushing a stagnant lead service line connected upstream of lead-free indoor plumbing, plug-flow and turbulent-flow models yield nearly identical high-amplitude concentration pulses ($\sim 150\ \mu\mathrm{g/L}$) because radial mixing and blunted velocity profiles advect the stagnant lead slug cohesively to the tap. By contrast, laminar flow produces a lower peak concentration ($\sim 117\ \mu\mathrm{g/L}$) accompanied by an early centerline breakthrough and an extended tail, because high-velocity core water ($2\bar{u}$) dilutes and outruns the slow-moving, lead-rich fluid near the pipe wall ($r \to r_0$; van der Leer et al., 2002).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig06_tap_flushing_regimes.pdf}
+  \caption{Tap Lead Concentration Transients During Flushing Under Plug, Laminar, and Turbulent Flow Models}
+  \label{fig:tap_flushing_regimes}
+  \fignote{Evolution of cup/tap concentration over a $45\ \mathrm{s}$ draw following stagnation in an upstream lead service line. Adapted from van der Leer et al. (2002).}
+\end{figure}
+
+\FloatBarrier
+
+% ==========================================================================
+% 3. MATHEMATICAL TRANSPORT MODELING METHODOLOGY
+% ==========================================================================
+\section{Mathematical Transport Modeling Methodology}
+
+\subsection{Governing Equations of Species Continuity}
+
+To evaluate steady-state lead concentration distributions analytically across Flint service lines, four idealized transport cases (Cases~1--4) were formulated from the fundamental equations of species continuity for a binary liquid mixture of dissolved lead (component~$A$) in water (component~$B$). Assuming dilute isothermal liquid conditions with constant total molar/mass concentration $c$ (replacing mass density $\rho$) and constant binary diffusivity $\mathcal{D}_{AB}$, the general species continuity equations in Cartesian $(x, y, z)$ and cylindrical $(r, \theta, z)$ coordinates are given in terms of species fraction $x_A$ and homogeneous reaction rate $r_A$ by Bird et al. (2007):
+\begin{gather}
+  c\!\left(\frac{\partial x_A}{\partial t} + v_x\frac{\partial x_A}{\partial x} + v_y\frac{\partial x_A}{\partial y} + v_z\frac{\partial x_A}{\partial z}\right)
+  = c\mathcal{D}_{AB}\!\left(\frac{\partial^2 x_A}{\partial x^2} + \frac{\partial^2 x_A}{\partial y^2} + \frac{\partial^2 x_A}{\partial z^2}\right) + r_A\,, \label{eq:cont_cart} \\[4pt]
+  c\!\left(\frac{\partial x_A}{\partial t} + v_r\frac{\partial x_A}{\partial r} + \frac{v_\theta}{r}\frac{\partial x_A}{\partial \theta} + v_z\frac{\partial x_A}{\partial z}\right)
+  = c\mathcal{D}_{AB}\!\left(\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial x_A}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 x_A}{\partial \theta^2} + \frac{\partial^2 x_A}{\partial z^2}\right) + r_A\,. \label{eq:cont_cyl}
+\end{gather}
+Because no homogeneous chemical reaction generates or consumes elemental lead within the bulk water ($r_A = 0$) and total fluid concentration $c$ is constant, multiplying $x_A$ directly by $c$ converts Equations~\eqref{eq:cont_cart} and~\eqref{eq:cont_cyl} into partial differential equations for dissolved lead concentration $c_A = c x_A$.
+
+\subsection{Lead Service Line Specifications and Hydraulic Design Basis}
+
+Parameterizing Cases~1--4 for Flint's residential distribution network requires establishing pipe dimensions, solid-wall lead composition, liquid-phase diffusivity, and representative household water flow rates from engineering standards and forensic field studies:
+\begin{enumerate}[leftmargin=2em,topsep=3pt,itemsep=2pt]
+  \item \textbf{Pipe Size and Length Distribution:} Forensic excavation of Flint residential service lines by Olson et al. (2017) established that municipal LSLs were predominantly $\frac{3}{4}\text{-in}$ nominal inner-diameter lead pipes, with an average public-side service line length (main-to-curb stop, excluding private curb-to-house copper or galvanized segments) of $6.5 \pm 3.6\ \mathrm{m}$, corresponding to a representative length span of $2.9$ to $10.1\ \mathrm{m}$ (evaluated up to $10.5\ \mathrm{m}$ in $0.5\ \mathrm{m}$ increments). To capture diameter effects across residential and multi-unit connections, nominal pipe sizes from $\frac{3}{4}\ \mathrm{in}$ to $1\frac{1}{2}\ \mathrm{in}$ were selected.
+  \item \textbf{Wall Classification and Initial Lead Concentration ($c_{A0}$):} Under National Bureau of Standards Commercial Standard CS95-41 for lead water service pipe (National Bureau of Standards, 1941), municipal pressure lines were commonly manufactured in Class~XL (Extra Light, rated for $50\ \mathrm{psi}$) and Class~L (Light, rated for $75\ \mathrm{psi}$), with a mandatory minimum metallic purity of $99.7\ \mathrm{wt}\%$ lead. Accordingly, the solid-wall reference concentration at the inner pipe surface was set to $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$ (Table~\ref{tab:pipe_specs_us}).
+  \item \textbf{Aqueous Lead Diffusivity ($\mathcal{D}_{AB}$):} Following drinking-water lead diffusion literature (van der Leer et al., 2002), the binary molecular diffusion coefficient of lead in water was specified as $\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$ (corresponding to a liquid-phase Schmidt number $\mathrm{Sc} = \nu / \mathcal{D}_{AB} \approx 2{,}251$ in $20\,^\circ\mathrm{C}$ water where $\nu = 1.004 \times 10^{-6}\ \mathrm{m^2/s}$).
+  \item \textbf{Volumetric Flow Rate and Mean Axial Velocity:} Based on National Research Council (2006) residential demand benchmarks, normal household water consumption averages $200\ \mathrm{gal/day}$, which converts to a continuous time-averaged volumetric flow rate of $Q = 8.76 \times 10^{-6}\ \mathrm{m^3/s}$ ($0.526\ \mathrm{L/min}$). Dividing $Q$ by the lumen cross-sectional area $A = \pi R^2$ yields baseline mean axial velocities of $v_x = 0.03073\ \mathrm{m/s}$ ($\mathrm{Re} = 583$) for $\frac{3}{4}\text{-in}$ lines and $v_x = 0.00768\ \mathrm{m/s}$ ($\mathrm{Re} = 292$) for $1\frac{1}{2}\text{-in}$ lines, as detailed in Table~\ref{tab:pipe_hydraulics}.
+\end{enumerate}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Commercial Standard CS95-41 Specifications for Lead Service Line Pipe}
+  \label{tab:pipe_specs_us}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5.8pt}
+  \small
+  \begin{tabular}{@{}lcrrrr@{}}
+    \toprule
+    \textbf{Nominal Size (in)} & \textbf{Class} & \textbf{Inner Dia. (in)} & \textbf{Outer Dia. (in)} & \textbf{Wall Thickness, $B$ (in)} & \textbf{Linear Weight (lb/ft)} \\
+    \midrule
+    $\frac{3}{4}$   & XL & 0.750 & 0.940 & 0.095 & 1.25 \\
+    $\frac{3}{4}$   & L  & 0.750 & 1.006 & 0.128 & 1.75 \\
+    $1\frac{1}{2}$  & XL & 1.500 & 1.776 & 0.138 & 3.50 \\
+    $1\frac{1}{2}$  & L  & 1.500 & 1.830 & 0.165 & 4.25 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Exact unrounded commercial pipe dimensions from National Bureau of Standards (1941) Commercial Standard CS95-41 ($\ge 99.7\ \mathrm{wt}\%$ $\mathrm{Pb}$), matching the input schedule in \texttt{Transport Final Report Supporting Calculations.xlsx} (\texttt{Case 1}, cells \texttt{A2:G6}).}
+\end{table}
+
+% Note: Corrected cross-sectional areas and velocities in original .docx Table 2 (which erroneously tabulated
+% A = pi*(R/2)^2 = 7.13e-5 m^2 and v = 0.12 m/s for 3/4-in pipe, and A = 2.85e-4 m^2 and v = 0.03 m/s for 1-1/2-in pipe)
+% to match the exact formulas A = pi*R^2 and v = Q/A in Transport Final Report Supporting Calculations.xlsx ('Case 1' cells C15:H18).
+\begin{table}[!htbp]
+  \centering
+  \caption{Converted SI Pipe Geometry, Baseline Volumetric Flow Rate, and Hydraulic Parameters}
+  \label{tab:pipe_hydraulics}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4.3pt}
+  \footnotesize
+  \begin{tabular}{@{}lcrrrrrrr@{}}
+    \toprule
+    \textbf{Size (in)} & \textbf{Class} & \textbf{Radius, $R$ (mm)} & \textbf{$D_{\mathrm{in}}$ (mm)} & \textbf{$D_{\mathrm{out}}$ (mm)} & \textbf{Area, $A$ ($\mathrm{m^2}$)} & \textbf{Flow, $Q$ ($\mathrm{m^3/s}$)} & \textbf{Velocity, $v_x$ (m/s)} & \textbf{$\mathrm{Re}$ ($20\,^\circ\mathrm{C}$)} \\
+    \midrule
+    $\frac{3}{4}$   & XL & 9.525  & 19.05 & 23.88 & $2.850 \times 10^{-4}$ & $8.76 \times 10^{-6}$ & 0.03073 & 583 \\
+    $\frac{3}{4}$   & L  & 9.525  & 19.05 & 25.55 & $2.850 \times 10^{-4}$ & $8.76 \times 10^{-6}$ & 0.03073 & 583 \\
+    $1\frac{1}{2}$  & XL & 19.050 & 38.10 & 45.11 & $1.140 \times 10^{-3}$ & $8.76 \times 10^{-6}$ & 0.00768 & 292 \\
+    $1\frac{1}{2}$  & L  & 19.050 & 38.10 & 46.48 & $1.140 \times 10^{-3}$ & $8.76 \times 10^{-6}$ & 0.00768 & 292 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Computed directly from $R = D_{\mathrm{in}}/2$, $A = \pi R^2$, and $v_x = Q/A$ in \texttt{Transport Final Report Supporting Calculations.xlsx} (\texttt{Case 1}, cells \texttt{C15:H18}). Because Class~XL and Class~L share identical inner diameters at a given nominal size, hydraulic cross-sectional area, mean velocity, and laminar Reynolds number ($\mathrm{Re} = v_x D_{\mathrm{in}} / \nu$, $\nu = 1.004 \times 10^{-6}\ \mathrm{m^2/s}$) depend only on nominal pipe size.}
+\end{table}
+
+\subsection{Case 1: Steady-State Cartesian Stagnant Diffusion}
+
+Case~1 establishes a baseline planar model by approximating the pipe cross-section in Cartesian coordinates $(x, y)$ under stagnant conditions ($\mathbf{v} = \mathbf{0}$), as depicted in Figure~\ref{fig:case1_geom}. Here, the pipe centerline lies at $y = 0$, the total lumen height is $D = 2L$, the half-height from centerline to inner wall is $L = R$, and the metallic pipe wall thickness is $B$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig07_case1_geometry.pdf}
+  \caption{Coordinate System and Geometric Domain for Case 1 (Cartesian Coordinates Without Flow)}
+  \label{fig:case1_geom}
+  \fignote{Transverse coordinate $y$ originates at the pipe centerline ($y = 0$) and extends to the inner lead wall at $y = L$ ($D = 2L$).}
+\end{figure}
+
+Under steady-state ($\partial c_A/\partial t = 0$), zero-flow ($v_x = v_y = v_z = 0$), and transversely one-dimensional ($\partial c_A/\partial x = \partial c_A/\partial z = 0$) assumptions with $r_A = 0$, Equation~\eqref{eq:cont_cart} simplifies to
+\begin{equation}\label{eq:case1_ode}
+  \frac{d^2 c_A}{dy^2} = 0\,.
+\end{equation}
+Integrating Equation~\eqref{eq:case1_ode} twice with respect to $y$ yields the general linear profile
+\begin{equation}\label{eq:case1_gen}
+  c_A(y) = C_1 y + C_2\,.
+\end{equation}
+To evaluate integration constants $C_1$ and $C_2$ for incipient steady-state diffusion across the half-channel $0 \le y \le L$, Case~1 imposes zero lead concentration at the pipe centerline and solid-wall concentration at the inner pipe surface:
+\begin{equation}\label{eq:case1_bcs}
+  \text{BC 1:}\quad c_A = 0 \;\;\text{at } y = 0\,, \qquad\qquad
+  \text{BC 2:}\quad c_A = c_{A0} \;\;\text{at } y = L\,.
+\end{equation}
+Applying $\text{BC 1}$ gives $C_2 = 0$, and applying $\text{BC 2}$ gives $C_1 = c_{A0}/L$, yielding the Case~1 linear concentration model:
+\begin{equation}\label{eq:case1_sol}
+  c_A(y) = \frac{c_{A0}}{L}\,y\,.
+\end{equation}
+
+\subsection{Case 2: Steady-State Cylindrical Stagnant Diffusion}
+
+Because municipal service lines are circular conduits rather than parallel slits, Case~2 reformulates stagnant steady-state diffusion ($\mathbf{v} = \mathbf{0}$) in axisymmetric cylindrical coordinates $(r, z)$, where $r = 0$ denotes the pipe centerline, $r = R$ denotes the inner pipe wall ($D = 2R$), and $B$ denotes the lead wall thickness (Figure~\ref{fig:case2_geom}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig08_case2_geometry.pdf}
+  \caption{Coordinate System and Geometric Domain for Case 2 (Cylindrical Coordinates Without Flow)}
+  \label{fig:case2_geom}
+  \fignote{Radial coordinate $r$ originates along the pipe axis ($r = 0$) and terminates at the inner lead pipe surface ($r = R$).}
+\end{figure}
+
+Assuming steady state ($\partial c_A/\partial t = 0$), stagnant water ($v_r = v_\theta = v_z = 0$), $r_A = 0$, and variation solely in the radial coordinate ($\partial c_A/\partial \theta = \partial c_A/\partial z = 0$), Equation~\eqref{eq:cont_cyl} reduces to
+\begin{equation}\label{eq:case2_ode}
+  \frac{d}{dr}\!\left(r\frac{dc_A}{dr}\right) = 0\,.
+\end{equation}
+Integrating Equation~\eqref{eq:case2_ode} twice with respect to $r$ produces the general logarithmic radial profile:
+\begin{equation}\label{eq:case2_gen}
+  c_A(r) = C_1 \ln(r) + C_2\,.
+\end{equation}
+Physically, the concentration at the pipe axis must remain bounded ($\text{BC 1: } c_A\text{ is finite at } r = 0$), while the inner pipe wall is held at $\text{BC 2: } c_A(R) = c_{A0}$. Because $\lim_{r \to 0^+} \ln(r) = -\infty$, satisfying finiteness at $r = 0$ forces $C_1 = 0$, which collapses Equation~\eqref{eq:case2_gen} to the trivial uniform equilibrium state $c_A(r) = c_{A0}$ everywhere and prevents simultaneously imposing a non-saturation centerline value such as $c_A(0) = 0$. Unlike a cylindrical annulus bounded between two nonzero radii $R_1 < r < R_2$, a solid-core circular pipe lacks an interior sink at $r = 0$; consequently, non-trivial stagnant radial concentration gradients in cylindrical coordinates exist only under \textit{transient} conditions ($\partial c_A/\partial t \neq 0$, solved via Bessel functions in Equation~\eqref{eq:bessel_sol}), precluding a non-trivial steady-state hand-calculated profile for Case~2.
+
+\subsection{Case 3: Steady-State Cartesian Convective--Diffusive Transport}
+
+Case~3 extends the planar geometry of Case~1 by introducing unidirectional axial water flow $v_x$ along the $x$-direction, coupling axial convective transport with transverse molecular diffusion (Figure~\ref{fig:case3_geom}). Following standard short-penetration boundary-layer convention (Bird et al., 2007), the transverse coordinate $y$ in Case~3 is measured inward from the inner pipe wall ($y = 0$ at the lead--water interface) toward the pipe centerline ($y = L$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig09_case3_geometry.pdf}
+  \caption{Coordinate System and Velocity Profile for Case 3 (Cartesian Coordinates With Axial Water Flow)}
+  \label{fig:case3_geom}
+  \fignote{Following penetration-theory convention, transverse distance $y$ is measured from the inner lead pipe wall ($y = 0$, $c_A = c_{A0}$) toward the pipe centerline ($y = L$) while water flows axially at velocity $v_x$.}
+\end{figure}
+
+At high mass-transfer P\'eclet numbers ($\mathrm{Pe}_m = v_x D_{\mathrm{in}} / \mathcal{D}_{AB} = 1.31 \times 10^6$ for the $\frac{3}{4}\text{-in}$ line and $6.56 \times 10^5$ for the $1\frac{1}{2}\text{-in}$ line), axial molecular diffusion ($\mathcal{D}_{AB}\,\partial^2 c_A/\partial x^2$) is six orders of magnitude smaller than axial convection ($v_x\,\partial c_A/\partial x$). Neglecting axial diffusion at steady state with $v_y = v_z = 0$ and $r_A = 0$ simplifies Equation~\eqref{eq:cont_cart} to
+% Note: Corrected original .docx terminology ("y-direction due to conduction") to molecular diffusion.
+\begin{equation}\label{eq:case3_pde}
+  v_x\frac{\partial c_A}{\partial x} = \mathcal{D}_{AB}\frac{\partial^2 c_A}{\partial y^2}\,.
+\end{equation}
+Lead-free water enters the service line at $x = 0$, dissolves lead from the wall at $y = 0$, and approaches zero transverse flux at the symmetry plane $y = L$ (or vanishing concentration outside the thin wall boundary layer $\delta_c \ll L$):
+\begin{equation}\label{eq:case3_bcs}
+  \text{BC 1:}\;\; c_A(0,y) = 0\,, \qquad
+  \text{BC 2:}\;\; c_A(x,0) = c_{A0}\,, \qquad
+  \text{BC 3:}\;\; \left.\frac{\partial c_A}{\partial y}\right|_{y=L} = 0 \;\; \left(c_A \to 0\text{ for } \delta_c \ll L\right).
+\end{equation}
+Applying the similarity (combination of variables) transformation $\eta = y / \sqrt{4\mathcal{D}_{AB}x / v_{\max}}$ converts Equation~\eqref{eq:case3_pde} into $d^2 c_A / d\eta^2 + 2\eta\,dc_A/d\eta = 0$, yielding the complementary error-function profile:
+\begin{equation}\label{eq:case3_sol}
+  \frac{c_A(x,y)}{c_{A0}} = 1 - \operatorname{erf}\!\left(\frac{y}{\sqrt{4\mathcal{D}_{AB}x / v_{\max}}}\right)
+  = \operatorname{erfc}\!\left(\frac{y}{\sqrt{4\mathcal{D}_{AB}x / v_{\max}}}\right).
+\end{equation}
+In the supporting numerical evaluations (\texttt{Transport Final Report Supporting Calculations.xlsx}, \texttt{Case 3}), local parabolic velocity variation across $y$ was parameterized via $v_{\max}(y) = v_x / [1 - (y/L)^2]$; within the thin near-wall concentration boundary layer ($0 \le y \le 2.0\ \mathrm{mm}$ in a $\frac{3}{4}\text{-in}$ pipe where $L = 9.525\ \mathrm{mm}$), $(y/L)^2 \le 0.044$, so $v_{\max}(y)$ remains within $4.6\%$ of $v_x$.
+
+\subsection{Case 4: Steady-State Cylindrical Convective--Diffusive Transport}
+
+Case~4 combines the cylindrical pipe geometry of Case~2 with unidirectional axial water flow $v_z(r)$ along the $z$-axis (Figure~\ref{fig:case4_geom}). Under steady-state axisymmetric conditions ($\partial/\partial t = \partial/\partial \theta = 0$, $v_r = v_\theta = 0$, $r_A = 0$) and high P\'eclet number ($\partial^2 c_A/\partial z^2 \ll (v_z/\mathcal{D}_{AB})\,\partial c_A/\partial z$), Equation~\eqref{eq:cont_cyl} simplifies to the classic cylindrical Graetz--L\'ev\^eque partial differential equation:
+\begin{equation}\label{eq:case4_pde}
+  v_z\frac{\partial c_A}{\partial z} = \mathcal{D}_{AB}\!\left(\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial c_A}{\partial r}\right)\right).
+\end{equation}
+The physical boundary conditions mirror Case~3 in cylindrical coordinates:
+\begin{equation}\label{eq:case4_bcs}
+  \text{BC 1:}\;\; c_A(r,0) = 0\,, \qquad
+  \text{BC 2:}\;\; \left.\frac{\partial c_A}{\partial r}\right|_{r=0} = 0\,, \qquad
+  \text{BC 3:}\;\; c_A(R,z) = c_{A0}\,.
+\end{equation}
+Because Equation~\eqref{eq:case4_pde} couples axial advection $v_z(r)$ with the variable-coefficient radial Laplacian $\frac{1}{r}\frac{\partial}{\partial r}(r\frac{\partial c_A}{\partial r})$, similarity variables do not collapse the PDE across the full radius $0 \le r \le R$; exact analytical solution requires infinite Graetz eigenfunction series involving confluent hypergeometric (Kummer) functions, which cannot be reduced to a single elementary hand-calculable expression. Nevertheless, wherever the diffusive penetration thickness remains much smaller than the pipe radius ($R - r \ll R$), cylindrical curvature $(1/r)\,\partial c_A/\partial r$ becomes negligible relative to $\partial^2 c_A/\partial r^2$, causing Case~4 to converge asymptotically toward the planar boundary-layer behavior captured in Case~3.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{transport_fig10_case4_geometry.pdf}
+  \caption{Coordinate System and Velocity Profile for Case 4 (Cylindrical Coordinates With Axial Water Flow)}
+  \label{fig:case4_geom}
+  \fignote{Water flows axially at $v_z(r)$ through a cylindrical lead pipe of inner radius $R$ ($D = 2R$) and wall thickness $B$, driving coupled radial diffusion and axial convection.}
+\end{figure}
+
+\FloatBarrier
+
+% ==========================================================================
+% 4. MODELING RESULTS, PARAMETRIC SENSITIVITY, AND COMPARATIVE DISCUSSION
+% ==========================================================================
+\section{Modeling Results, Parametric Sensitivity, and Comparative Discussion}
+
+Because steady-state hand-calculable closed-form profiles could not be obtained in cylindrical coordinates (Cases~2 and~4), quantitative concentration profiles and parametric sensitivity analyses were evaluated for the Cartesian stagnant (Case~1) and convective--diffusive (Case~3) formulations.
+
+\subsection{Case 1 Results: Stagnant Linear Concentration Profiles}
+
+Figure~\ref{fig:case1_results} presents the steady-state Case~1 concentration profiles from Equation~\eqref{eq:case1_sol} across $0 \le y \le 0.010\ \mathrm{m}$ for both $\frac{3}{4}\text{-in}$ ($L = 9.525\ \mathrm{mm}$) and $1\frac{1}{2}\text{-in}$ ($L = 19.050\ \mathrm{mm}$) lead service lines. Concentration increases strictly linearly from zero at the pipe centerline ($y = 0$) to $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$ at the inner pipe wall ($y = L$). In the $\frac{3}{4}\text{-in}$ line, the concentration gradient equals $c_{A0}/L = 104.67\ \mathrm{lb_{Pb}/(lb\cdot m)}$, reaching $c_A = 0.9420\ \mathrm{lb_{Pb}/lb}$ at $y = 9.0\ \mathrm{mm}$ and hitting wall saturation ($0.9970\ \mathrm{lb_{Pb}/lb}$) at $y = 9.525\ \mathrm{mm}$. Doubling the nominal pipe diameter to $1\frac{1}{2}\ \mathrm{in}$ doubles $L$ and halves the concentration slope to $52.34\ \mathrm{lb_{Pb}/(lb\cdot m)}$, yielding half the lead concentration at every fixed distance $y$ from the centerline (e.g., $c_A = 0.4710\ \mathrm{lb_{Pb}/lb}$ at $y = 9.0\ \mathrm{mm}$ and $0.5234\ \mathrm{lb_{Pb}/lb}$ at $y = 10.0\ \mathrm{mm}$), consistent with the lower surface-area-to-volume ratio ($A_{\mathrm{wall}}/V = 2/R$) of larger-diameter service lines.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{transport_fig11_case1_profiles.pdf}
+  \caption{Case 1 Linear Lead Concentration Profiles vs. Transverse Position for $\frac{3}{4}\text{-in}$ and $1\frac{1}{2}\text{-in}$ Pipes}
+  \label{fig:case1_results}
+  \fignote{Evaluated from Equation~\eqref{eq:case1_sol} with $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$. Discrete markers correspond to the $1\ \mathrm{mm}$ evaluation grid in \texttt{Transport Final Report Supporting Calculations.xlsx} (\texttt{Case 1}, cells \texttt{A27:I37}); the $\frac{3}{4}\text{-in}$ fluid domain terminates at the inner pipe wall $y = L = 9.525\ \mathrm{mm}$.}
+\end{figure}
+
+\subsection{Case 3 Results: Axial--Transverse Concentration Boundary Layers}
+
+When Equation~\eqref{eq:case3_sol} is evaluated across the full half-width of the $\frac{3}{4}\text{-in}$ pipe ($0 \le y \le 9.525\ \mathrm{mm}$) at the baseline household flow velocity ($v_x = 0.03073\ \mathrm{m/s}$) for axial pipe lengths $x = 0$ to $10.5\ \mathrm{m}$ on a coarse $1\ \mathrm{mm}$ transverse grid, concentration drops precipitously from $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$ at the wall ($y = 0$) to nearly zero within $2\ \mathrm{mm}$ of the surface (Figure~\ref{fig:case3_full}). Physically, because liquid-phase lead diffusivity is very small ($\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$), water traverses the $10.5\ \mathrm{m}$ pipe in $x / v_x \approx 342\ \mathrm{s}$, yielding a characteristic diffusive penetration scale of $\sqrt{4\mathcal{D}_{AB}x / v_x} \approx 0.78\ \mathrm{mm} \ll L = 9.525\ \mathrm{mm}$ and leaving the central core virtually uncontaminated during steady continuous flow.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{transport_fig12_case3_full_span.pdf}
+  \caption{Case 3 Lead Concentration Profiles Across the Full Pipe Half-Width ($0 \le y \le 9.525\ \mathrm{mm}$)}
+  \label{fig:case3_full}
+  \fignote{Evaluated for a $\frac{3}{4}\text{-in}$ lead pipe at baseline velocity $v_x = 0.03073\ \mathrm{m/s}$ across axial stations $x = 0.0$ to $10.5\ \mathrm{m}$ in $0.5\ \mathrm{m}$ increments using a $1\ \mathrm{mm}$ transverse step, demonstrating confinement of dissolved lead to a thin near-wall concentration boundary layer.}
+\end{figure}
+
+To resolve concentration variations inside the mass-transfer boundary layer, Figure~\ref{fig:case3_bl} refines the transverse domain to $0 \le y \le 0.0020\ \mathrm{m}$ ($2.0\ \mathrm{mm}$ from the pipe wall). Within this near-wall region, $c_A(x,y)$ decays nonlinearly with wall distance $y$ following the complementary error function while increasing monotonically with axial service-line length $x$ as residence time accumulates. Across the forensic Flint LSL length range reported by Olson et al. (2017) ($x = 2.9\ \mathrm{m}$ minimum, $6.5\ \mathrm{m}$ mean, and $10.1\ \mathrm{m}$ maximum), lead concentration at $y = 0.20\ \mathrm{mm}$ from the wall rises from $0.4890\ \mathrm{lb_{Pb}/lb}$ at $x = 2.9\ \mathrm{m}$ to $0.6432\ \mathrm{lb_{Pb}/lb}$ at $x = 6.5\ \mathrm{m}$ and $0.7096\ \mathrm{lb_{Pb}/lb}$ at $x = 10.1\ \mathrm{m}$; at $y = 0.50\ \mathrm{mm}$, concentration quadruples from $0.0841\ \mathrm{lb_{Pb}/lb}$ ($x = 2.9\ \mathrm{m}$) to $0.3540\ \mathrm{lb_{Pb}/lb}$ ($x = 10.1\ \mathrm{m}$), confirming that homes served by longer lead service lines experience substantially greater cumulative diffusive mass transfer.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{transport_fig13_case3_baseline_bl.pdf}
+  \caption{Case 3 Near-Wall Concentration Boundary Layer ($0 \le y \le 2.0\ \mathrm{mm}$) at Baseline Velocity ($v_x = 0.0307\ \mathrm{m/s}$)}
+  \label{fig:case3_bl}
+  \fignote{Resolved profiles across $x = 0.0$ to $10.5\ \mathrm{m}$ ($0.5\ \mathrm{m}$ steps; representative curves labeled in legend, highlighting the $2.9$--$10.1\ \mathrm{m}$ Flint LSL range of Olson et al., 2017) for a $\frac{3}{4}\text{-in}$ pipe ($\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$, $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$).}
+\end{figure}
+
+\subsection{Parametric Sensitivity to Pipe Size, Diffusivity, and Flow Velocity}
+
+% Note: Corrected cross-reference typo in original .docx ("shown in Figure 12, above" -> Figure 11 / fig:case1_results)
+% and clarified the exact dimensionless Graetz scaling underlying pipe-size invariance in Case 3 at fixed volumetric flow Q.
+Comparing parametric sensitivities between Case~1 and Case~3 reveals sharp physical distinctions in how geometry, diffusivity, and hydrodynamics govern dissolved lead profiles:
+\begin{itemize}
+  \item \textbf{Pipe Diameter ($D_{\mathrm{in}} = 2L$):} In stagnant Case~1, pipe size is the sole geometric parameter altering $c_A(y)$ at fixed $c_{A0}$, with larger pipes reducing concentration at a given $y$ (Figure~\ref{fig:case1_results}). In flowing Case~3 at fixed household volumetric demand $Q$, however, mean velocity scales inversely with cross-sectional area ($v_x = Q / [\pi L^2]$). Substituting $v_x \propto L^{-2}$ into the similarity group of Equation~\eqref{eq:case3_sol} yields
+  \begin{equation}\label{eq:graetz_invariance}
+    \frac{y}{\sqrt{4\mathcal{D}_{AB}x / v_x}} = \left(\frac{y}{L}\right)\sqrt{\frac{Q}{4\pi \mathcal{D}_{AB} x}}\,,
+  \end{equation}
+  demonstrating that at fixed volumetric demand $Q$, the dimensionless concentration profile as a function of normalized wall distance $y/L$ (governed by the Graetz group $\mathrm{Gz} = Q / [\mathcal{D}_{AB}x]$) is invariant to pipe diameter: doubling $L$ from $\frac{3}{4}\ \mathrm{in}$ to $1\frac{1}{2}\ \mathrm{in}$ slows $v_x$ fourfold ($0.03073$ to $0.00768\ \mathrm{m/s}$), which quadruples residence time and doubles physical boundary-layer thickness $\delta_c$ in exact proportion to $L$.
+  \item \textbf{Molecular Diffusivity ($\mathcal{D}_{AB}$):} Whereas $\mathcal{D}_{AB}$ cancels out of the steady-state stagnant Laplace equation in Case~1, increasing $\mathcal{D}_{AB}$ in Case~3 reduces the error-function argument $y / \sqrt{4\mathcal{D}_{AB}x / v_{\max}}$, broadening the concentration boundary layer ($\delta_c \propto \sqrt{\mathcal{D}_{AB}}$) and elevating lead concentrations across all interior positions $y > 0$—consistent with higher lead release in warm summer water.
+  \item \textbf{Axial Flow Velocity ($v_x$):} Holding pipe diameter constant ($\frac{3}{4}\ \mathrm{in}$) and varying $v_x$ below ($0.001\ \mathrm{m/s}$, Figure~\ref{fig:case3_low_vel}) and above ($0.10\ \mathrm{m/s}$, Figure~\ref{fig:case3_high_vel}) the baseline $0.03073\ \mathrm{m/s}$ (Figure~\ref{fig:case3_bl}) demonstrates a pronounced inverse relationship between velocity and local lead concentration (Table~\ref{tab:vel_sensitivity}). At $v_x = 0.001\ \mathrm{m/s}$ (creeping flow, residence time $6{,}500\ \mathrm{s}$ at $x = 6.5\ \mathrm{m}$), molecular diffusion penetrates deeply into the lumen, raising $c_A$ at $y = 1.0\ \mathrm{mm}$ ($x = 6.5\ \mathrm{m}$) to $0.6742\ \mathrm{lb_{Pb}/lb}$ and sustaining $0.3944\ \mathrm{lb_{Pb}/lb}$ even at $y = 2.0\ \mathrm{mm}$. Conversely, increasing $v_x$ to $0.10\ \mathrm{m/s}$ (residence time $65\ \mathrm{s}$ at $x = 6.5\ \mathrm{m}$) sweeps fluid rapidly past the pipe wall via axial convection before transverse molecular diffusion can penetrate inward, compressing the boundary layer below $0.8\ \mathrm{mm}$ and reducing $c_A$ at $y = 1.0\ \mathrm{mm}$ ($x = 6.5\ \mathrm{m}$) by four orders of magnitude to $2.96 \times 10^{-5}\ \mathrm{lb_{Pb}/lb}$.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{transport_fig14_case3_low_vel.pdf}
+  \caption{Case 3 Near-Wall Concentration Boundary Layer at Reduced Flow Velocity ($v_x = 0.001\ \mathrm{m/s}$)}
+  \label{fig:case3_low_vel}
+  \fignote{Evaluated for a $\frac{3}{4}\text{-in}$ lead pipe over $0 \le y \le 2.0\ \mathrm{mm}$ and $x = 0.0$ to $10.5\ \mathrm{m}$. Prolonged hydraulic residence time ($x/v_x$) allows molecular diffusion to penetrate deeply toward the pipe interior.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{transport_fig15_case3_high_vel.pdf}
+  \caption{Case 3 Near-Wall Concentration Boundary Layer at Elevated Flow Velocity ($v_x = 0.10\ \mathrm{m/s}$)}
+  \label{fig:case3_high_vel}
+  \fignote{Evaluated for a $\frac{3}{4}\text{-in}$ lead pipe over $0 \le y \le 2.0\ \mathrm{mm}$ and $x = 0.0$ to $10.5\ \mathrm{m}$ (matching \texttt{Case 3}, cells \texttt{A11:X21} in \texttt{Transport Final Report Supporting Calculations.xlsx}). Stronger axial convection compresses the diffusive boundary layer tightly against the wall.}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Parametric Sensitivity of Case 3 Lead Concentration $c_A$ ($\mathrm{lb_{Pb}/lb}$) to Axial Velocity and LSL Length}
+  \label{tab:vel_sensitivity}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{6.2pt}
+  \footnotesize
+  \begin{tabular}{@{}rrcccc@{}}
+    \toprule
+    \textbf{Velocity, $v_x$ (m/s)} & \textbf{LSL Length, $x$ (m)} & \textbf{$y = 0.2\ \mathrm{mm}$} & \textbf{$y = 0.5\ \mathrm{mm}$} & \textbf{$y = 1.0\ \mathrm{mm}$} & \textbf{$y = 2.0\ \mathrm{mm}$} \\
+    \midrule
+    \multirow{3}{*}{0.00100 (Low)}      & 2.9 (Min.)  & 0.8983 & 0.7533 & 0.5302 & 0.2028 \\
+                                        & 6.5 (Mean)  & 0.9310 & 0.8328 & 0.6742 & 0.3944 \\
+                                        & 10.1 (Max.) & 0.9440 & 0.8649 & 0.7354 & 0.4941 \\
+    \midrule
+    \multirow{3}{*}{0.03073 (Baseline)} & 2.9 (Min.)  & 0.4890 & 0.0841 & $5.27 \times 10^{-4}$ & $1.77 \times 10^{-12}$ \\
+                                        & 6.5 (Mean)  & 0.6432 & 0.2483 & 0.0205                & $2.47 \times 10^{-6}$ \\
+                                        & 10.1 (Max.) & 0.7096 & 0.3540 & 0.0631                & $1.57 \times 10^{-4}$ \\
+    \midrule
+    \multirow{3}{*}{0.10000 (High)}     & 2.9 (Min.)  & 0.2129 & 0.0018 & $4.04 \times 10^{-10}$ & $< 10^{-30}$ \\
+                                        & 6.5 (Mean)  & 0.4049 & 0.0375 & $2.96 \times 10^{-5}$  & $1.97 \times 10^{-17}$ \\
+                                        & 10.1 (Max.) & 0.5036 & 0.0950 & $8.05 \times 10^{-4}$  & $9.39 \times 10^{-12}$ \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Evaluated via Equation~\eqref{eq:case3_sol} for a $\frac{3}{4}\text{-in}$ lead service line ($L = 9.525\ \mathrm{mm}$, $\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$, $c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$) across the minimum, mean, and maximum Flint LSL lengths of Olson et al. (2017).}
+\end{table}
+
+\subsection{Cross-Case Synthesis: Coordinate Geometry and Hydrodynamic Coupling}
+
+Table~\ref{tab:case_comparison} synthesizes the mathematical structure, boundary conditions, analytical tractability, and physical behavior of Cases~1--4. Two overarching conclusions emerge from comparing the four formulations:
+\begin{enumerate}[leftmargin=2em,topsep=3pt,itemsep=2pt]
+  \item \textbf{Impact of Axial Convection (Case~1 vs.~Case~3; Case~2 vs.~Case~4):} Introducing axial water velocity fundamentally transforms the concentration distribution from a domain-spanning profile (linear across $0 \le y \le L$ in stagnant Case~1) into a thin, convective--diffusive wall boundary layer ($\delta_c \sim \sqrt{4\mathcal{D}_{AB}x / v_x} \ll L$ in Case~3). Because convective residence time $x/v_x$ restricts inward diffusive penetration, local fluid concentrations away from the wall remain orders of magnitude lower under continuous flow than under prolonged stagnation.
+  \item \textbf{Cartesian vs.~Cylindrical Coordinate Fidelity:} Although cylindrical Cases~2 and~4 could not be reduced to elementary hand-calculated equations due to the $r = 0$ logarithmic singularity at steady stagnation and the variable-coefficient radial operator in the Graetz PDE, sharing identical physical boundary conditions implies closely analogous behavior. Specifically, in flowing pipes (Case~4 vs.~Case~3), because $\delta_c / R < 0.15$ at baseline and elevated velocities, wall curvature effects are minor ($r/R \in [0.85, 1.00]$), making the planar Case~3 solution an accurate leading-order approximation of the cylindrical Graetz--L\'ev\^eque boundary layer.
+\end{enumerate}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Comparative Summary of Steady-State Transport Formulations (Cases 1--4)}
+  \label{tab:case_comparison}
+  \renewcommand{\arraystretch}{1.20}
+  \setlength{\tabcolsep}{4.8pt}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}l l l l Y@{}}
+    \toprule
+    \textbf{Case} & \textbf{Coordinates} & \textbf{Flow State} & \textbf{Reduced Equation} & \textbf{Solution Behavior \& Analytical Tractability} \\
+    \midrule
+    \textbf{Case 1} & Cartesian $(y)$ & Stagnant ($\mathbf{v}=\mathbf{0}$) & $\dfrac{d^2 c_A}{dy^2} = 0$ & Closed-form linear profile $c_A = (c_{A0}/L)\,y$; sensitive only to pipe half-width $L$ and $c_{A0}$. \\
+    \rowcolor{rowtint}
+    \textbf{Case 2} & Cylindrical $(r)$ & Stagnant ($\mathbf{v}=\mathbf{0}$) & $\dfrac{d}{dr}\!\left(r\dfrac{dc_A}{dr}\right) = 0$ & General form $C_1\ln(r)+C_2$ diverges at $r=0$ unless $C_1=0$; non-trivial stagnant radial profiles require transient Bessel series (Eq.~\ref{eq:bessel_sol}). \\
+    \textbf{Case 3} & Cartesian $(x,y)$ & Axial flow ($v_x$) & $v_x\dfrac{\partial c_A}{\partial x} = \mathcal{D}_{AB}\dfrac{\partial^2 c_A}{\partial y^2}$ & Closed-form penetration profile $c_A = c_{A0}\operatorname{erfc}\!\left(y/\sqrt{4\mathcal{D}_{AB}x/v_{\max}}\right)$; captures thin wall boundary layer ($\delta_c \ll L$). \\
+    \rowcolor{rowtint}
+    \textbf{Case 4} & Cylindrical $(r,z)$ & Axial flow ($v_z$) & $v_z\dfrac{\partial c_A}{\partial z} = \dfrac{\mathcal{D}_{AB}}{r}\dfrac{\partial}{\partial r}\!\left(r\dfrac{\partial c_A}{\partial r}\right)$ & Graetz--L\'ev\^eque PDE requiring infinite eigenfunction series; converges asymptotically to Case~3 near the wall ($R-r \ll R$). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% 5. CONCLUSIONS AND ENGINEERING RECOMMENDATIONS
+% ==========================================================================
+\section{Conclusions and Engineering Recommendations}
+
+The Flint Water Crisis underscores the indispensable role of corrosion-control chemistry and rigorous transport analysis in safeguarding municipal drinking-water infrastructure. Switching to corrosive Flint River water without implementing recommended $\$25\text{--}\$60\ \mathrm{million}$ treatment upgrades or dosing orthophosphate inhibitors dissolved passivating pipe scales, mobilized toxic lead from residential LSLs, and depleted chlorine disinfectant via cast-iron corrosion. Evaluating four steady-state species-continuity models against Flint service-line dimensions and residential hydraulic parameters yields four principal engineering conclusions:
+\begin{enumerate}[leftmargin=2em,topsep=3pt,itemsep=2pt]
+  \item \textbf{Superiority of Convective--Diffusive Boundary-Layer Modeling (Case~3):} Among hand-tractable steady-state formulations, Case~3 best represents active water transport through residential lead lines by coupling axial convection ($v_x$) with transverse molecular diffusion ($\mathcal{D}_{AB}$), capturing the sharp near-wall concentration boundary layer ($\delta_c \lesssim 1.5\ \mathrm{mm}$ at $v_x = 0.0307\ \mathrm{m/s}$).
+  \item \textbf{Parametric Drivers of Lead Accumulation:} Within Case~3, dissolved lead concentrations increase monotonically with service-line length $x$ ($2.9$ to $10.1\ \mathrm{m}$), initial wall availability $c_{A0}$, and liquid diffusivity $\mathcal{D}_{AB}$, whereas elevating axial flow velocity $v_x$ from $0.001$ to $0.10\ \mathrm{m/s}$ dramatically compresses the diffusive boundary layer and lowers interior concentrations by shortening fluid residence time. At fixed volumetric demand $Q$, normalized transverse profiles $c_A(y/L, x)$ remain invariant to pipe diameter via Graetz scaling, whereas under stagnant Case~1 conditions larger pipe diameters halve the transverse concentration gradient.
+  \item \textbf{Limits of Steady-State Assumptions:} Real residential plumbing does not operate at constant continuous velocity; instead, intermittent fixture draws ($\mathrm{Re} \approx 5{,}000$--$8{,}000$) alternate with multi-hour overnight stagnation ($v_x = 0$), during which transient radial diffusion (Equation~\ref{eq:bessel_sol}) saturates the lumen prior to slug flushing (Figure~\ref{fig:tap_flushing_regimes}).
+  \item \textbf{Asymptotic Agreement Across Coordinate Systems:} Although cylindrical Cases~2 and~4 lack elementary hand-calculable closed forms, identical physical boundary conditions and thin near-wall penetration ($\delta_c \ll R$) ensure that cylindrical Graetz solutions closely parallel Cartesian Case~3 predictions during active flow.
+\end{enumerate}
+
+To refine predictive accuracy for municipal risk assessment and infrastructure remediation, five technical improvements are recommended for future modeling and field work:
+\begin{itemize}
+  \item \textbf{Transient Intermittent-Flow Coupling:} Couple transient radial Bessel diffusion during stagnation periods ($\partial c_A/\partial t \neq 0$) with time-varying diurnal residential flow hydrographs $Q(t)$ to capture peak first-draw tap concentrations accurately.
+  \item \textbf{Thermodynamic Aqueous Solubility Boundary Condition ($c_{A,\mathrm{eq}}$):} Replace the solid-metal mass fraction at the wall ($c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$) with the aqueous-phase equilibrium plumbosolvency concentration $c_{A,\mathrm{eq}} = E$ ($\sim 100$--$600\ \mu\mathrm{g/L}$ as a function of pH, alkalinity, CSMR, and orthophosphate residual) so predicted concentrations map directly onto $\mu\mathrm{g/L}$ (ppb) regulatory thresholds such as the $15\ \mathrm{ppb}$ EPA Lead and Copper Rule action level.
+  \item \textbf{Site-Specific Diffusivity and Scale Porosity Characterization:} Measure effective $\mathrm{Pb^{2+}}$ diffusivity $\mathcal{D}_{AB}(T, I)$ in treated Flint water matrices and account for hindered diffusion through porous corroded mineral scales (Olson et al., 2017).
+  \item \textbf{Numerical Cylindrical Solution (Cases~2 and~4):} Solve the transient cylindrical diffusion equation and steady/unsteady Graetz--L\'ev\^eque PDE numerically via finite-difference or finite-element methods across household-specific pipe diameters and lengths, including particulate lead detachment under turbulent shear.
+  \item \textbf{Preventive Corrosion Control and Pipe Replacement:} Maintain continuous orthophosphate passivation dosing alongside complete physical replacement of remaining lead and galvanized residential service lines.
+\end{itemize}
+
+\clearpage
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+% Note: Standardized all citations to APA 7th edition author-date format, corrected first-author surname
+% "Leer, D. V." -> "van der Leer, D.", corrected publisher metadata for National Academies Press (2006),
+% added journal volume/issue/date for Torrice (2016), and removed the duplicate entry of Winchester & Ainsworth (2020)
+% that appeared twice as References 10 and 11 in the original .docx.
+\begin{apareferences}
+Bird, R. B., Stewart, W. E., \& Lightfoot, E. N. (2007). \textit{Transport phenomena} (Rev. 2nd ed.). John Wiley \& Sons.
+
+Hammer, P. J. (2016, July 18). \textit{The Flint water crisis, KWA and strategic-structural racism} [Written testimony submitted to the Michigan Civil Rights Commission]. Damon J. Keith Center for Civil Rights, Wayne State University Law School. \url{https://www.michigan.gov/documents/mdcr/Hammer_Peter_Flint_water_and_strategic-structural_racism_final_552225_7.pdf}
+
+Lockwood, Andrews \& Newnam, Inc., \& Rowe Engineering, Inc. (2011, July). \textit{Analysis of the Flint River as a permanent water supply for the City of Flint}. City of Flint, Michigan. \url{https://www.greatlakeslaw.org/Flint/LAN_2011_Report_with_Appendices.pdf}
+
+Lockwood, Andrews \& Newnam, Inc., \& Rowe Professional Services Company. (2009, September). \textit{Preliminary engineering report: Lake Huron water supply --- Karegnondi Water Authority}. Karegnondi Water Authority.
+
+National Bureau of Standards. (1941, June 25). \textit{Lead pipe: Commercial Standard CS95-41}. U.S. Department of Commerce, U.S. Government Printing Office. \url{https://nvlpubs.nist.gov/nistpubs/Legacy/CS/cs95-41.pdf}
+
+National Research Council. (2006). \textit{Drinking water distribution systems: Assessing and reducing risks}. The National Academies Press. \url{https://doi.org/10.17226/11728}
+
+Olson, T. M., Wax, M., Yonts, J., Heidecorn, K., Haig, S.-J., Yeoman, D., Hayes, Z., Raskin, L., \& Ellis, B. R. (2017). Forensic estimates of lead release from lead service lines during the water crisis in Flint, Michigan. \textit{Environmental Science \& Technology Letters}, \textit{4}(9), 356--361. \url{https://doi.org/10.1021/acs.estlett.7b00226}
+
+Pauli, B. J. (2019). \textit{Flint fights back: Environmental justice and democracy in the Flint water crisis}. MIT Press. \url{https://doi.org/10.7551/mitpress/11363.001.0001}
+
+Torrice, M. (2016, February 11). How lead ended up in Flint's tap water. \textit{Chemical \& Engineering News}, \textit{94}(7), 26--29. \url{https://cen.acs.org/articles/94/i7/Lead-Ended-Flints-Tap-Water.html}
+
+van der Leer, D., Weatherill, N. P., Sharp, R. J., \& Hayes, C. R. (2002). Modelling the diffusion of lead into drinking water. \textit{Applied Mathematical Modelling}, \textit{26}(6), 681--699. \url{https://doi.org/10.1016/S0307-904X(01)00077-4}
+
+Winchester, H., \& Ainsworth, A. (2020, April 24). \textit{6 years later: Where things stand in the Flint water crisis}. WDIV ClickOnDetroit. \url{https://www.clickondetroit.com/consumer/help-me-hank/2020/04/24/6-years-later-where-things-stand-in-the-flint-water-crisis/}
+\end{apareferences}
+
+\clearpage
+
+% ==========================================================================
+% APPENDICES
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\theHtable}{\Alph{section}\arabic{table}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\renewcommand{\theHequation}{\Alph{section}\arabic{equation}}
+
+% ==========================================================================
+% APPENDIX A: TRANSPORT MODELING ASSUMPTIONS AND BOUNDARY CONDITIONS
+% ==========================================================================
+\section{Transport Modeling Assumptions and Boundary Conditions}\label{app:assumptions}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+The analytical derivations and spreadsheet calculations for Cases~1--4 rely on the following transport phenomena assumptions:
+\begin{itemize}
+  \item \textbf{Isothermal Binary Liquid Continuum:} Drinking water is modeled as an incompressible Newtonian fluid at constant temperature ($20\,^\circ\mathrm{C}$) and constant total density/concentration $c$, with dilute dissolved lead (species~$A$) diffusing through water (species~$B$) at constant isotropic diffusivity $\mathcal{D}_{AB} = 4.46 \times 10^{-10}\ \mathrm{m^2/s}$.
+  \item \textbf{Zero Homogeneous Bulk Reaction:} Lead oxidation and dissolution occur strictly heterogeneously at the inner pipe surface ($r = R$ or $y = 0$ in Case~3); no homogeneous production or precipitation reaction occurs within the bulk liquid ($r_A = 0$).
+  \item \textbf{Unpassivated Metallic Wall Condition:} Absence of orthophosphate corrosion inhibitor is represented conservatively by setting the solid--liquid interface reference concentration equal to the NBS CS95-41 metallic lead mass fraction ($c_{A0} = 0.997\ \mathrm{lb_{Pb}/lb}$).
+  \item \textbf{Steady-State Regime and Unidirectional Flow:} Time derivatives vanish ($\partial c_A/\partial t = 0$); flowing cases (Cases~3 and~4) assume steady, fully developed unidirectional laminar velocity along the pipe axis with zero radial/transverse velocity ($v_y = v_r = v_\theta = 0$) and negligible axial diffusion relative to axial convection ($\mathrm{Pe}_m \gg 1$).
+  \item \textbf{Short-Penetration Semi-Infinite Domain Approximation (Case~3):} Because the concentration boundary-layer thickness $\delta_c \sim \sqrt{4\mathcal{D}_{AB}x / v_x}$ is much smaller than the half-width $L$ under normal and elevated velocities, the symmetry condition $\partial c_A/\partial y|_{y=L} = 0$ is satisfied asymptotically by the semi-infinite penetration solution $\operatorname{erfc}\!\left(y / \sqrt{4\mathcal{D}_{AB}x / v_{\max}}\right)$.
+\end{itemize}
+
+% ==========================================================================
+% APPENDIX B: SUPPORTING HYDRAULIC AND CONCENTRATION PROFILE CALCULATIONS
+% ==========================================================================
+\section{Supporting Hydraulic and Concentration Profile Calculations}\label{app:calcs}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\subsection{Pipe Unit Conversions, Cross-Sectional Areas, and Mean Velocities}
+
+All supporting calculations follow \texttt{Transport Final Report Supporting Calculations.xlsx} (\texttt{Case 1} and \texttt{Case 3} worksheets). Converting the $\frac{3}{4}\text{-in}$ Class~XL pipe dimensions from U.S. customary units ($D_{\mathrm{in}} = 0.75\ \mathrm{in}$, $D_{\mathrm{out}} = 0.940\ \mathrm{in}$, $B = 0.095\ \mathrm{in}$, linear mass $w_L = 1.25\ \mathrm{lb/ft}$) into SI units yields inner radius $R$ (denoted $L$ in Cartesian half-channel coordinates), wall thickness $B$, linear weight per inch, and lumen cross-sectional area $A$:
+\begin{align}
+  R &= L = \frac{D_{\mathrm{in}}\left(0.0254\ \mathrm{m/in}\right)}{2}
+     = \frac{\left(0.75\ \mathrm{in}\right)\left(0.0254\ \mathrm{m/in}\right)}{2} = 9.525 \times 10^{-3}\ \mathrm{m}\,, \label{eq:app_r} \\
+  B_{\mathrm{SI}} &= \left(0.095\ \mathrm{in}\right)\left(0.0254\ \mathrm{m/in}\right) = 2.413 \times 10^{-3}\ \mathrm{m}\,, \qquad
+  w_{\mathrm{in}} = \frac{1.25\ \mathrm{lb/ft}}{12\ \mathrm{in/ft}} = 0.1042\ \mathrm{lb/in}\,, \label{eq:app_b} \\
+  A_{3/4} &= \pi R^2 = \pi \left(9.525 \times 10^{-3}\ \mathrm{m}\right)^2 = 2.8502 \times 10^{-4}\ \mathrm{m^2}\,. \label{eq:app_a075}
+\end{align}
+Similarly, for the $1\frac{1}{2}\text{-in}$ nominal pipe ($D_{\mathrm{in}} = 1.50\ \mathrm{in}$, $R = L = 1.905 \times 10^{-2}\ \mathrm{m}$), $A_{1\frac{1}{2}} = \pi (1.905 \times 10^{-2}\ \mathrm{m})^2 = 1.1401 \times 10^{-3}\ \mathrm{m^2}$. Converting the $200\ \mathrm{gal/day}$ household water demand into $\mathrm{m^3/s}$ establishes baseline mean velocities $v_x$ and mass-transfer P\'eclet numbers $\mathrm{Pe}_m$:
+{\small
+\begin{align}
+  Q &= \left(200\ \frac{\mathrm{gal}}{\mathrm{day}}\right)\left(\frac{3.78541 \times 10^{-3}\ \mathrm{m^3/gal}}{86{,}400\ \mathrm{s/day}}\right) = 8.7625 \times 10^{-6}\ \mathrm{m^3/s} \approx 8.76 \times 10^{-6}\ \mathrm{m^3/s}\,, \label{eq:app_q} \\
+  v_{x,3/4} &= \frac{Q}{A_{3/4}} = \frac{8.76 \times 10^{-6}\ \mathrm{m^3/s}}{2.8502 \times 10^{-4}\ \mathrm{m^2}} = 3.0734 \times 10^{-2}\ \mathrm{m/s}\,, \qquad
+  v_{x,1\frac{1}{2}} = \frac{Q}{A_{1\frac{1}{2}}} = 7.6836 \times 10^{-3}\ \mathrm{m/s}\,, \label{eq:app_vx} \\
+  \mathrm{Pe}_{m,3/4} &= \frac{v_{x,3/4}\,D_{\mathrm{in}}}{\mathcal{D}_{AB}}
+  = \frac{\left(3.0734 \times 10^{-2}\ \mathrm{m/s}\right)\left(0.01905\ \mathrm{m}\right)}{4.46 \times 10^{-10}\ \mathrm{m^2/s}} = 1.313 \times 10^6\,. \label{eq:app_pe}
+\end{align}
+}%
+
+\subsection{Case 1 and Case 3 Tabulated Spreadsheet Evaluations}
+
+For Case~1 (\texttt{Case 1} worksheet, cells \texttt{A26:I37}), sample evaluation at $y = 0.005\ \mathrm{m}$ yields
+{\small
+\begin{align}
+  c_{A,3/4}(0.005\ \mathrm{m}) &= \frac{0.997}{9.525 \times 10^{-3}}\left(0.005\ \mathrm{m}\right) = 0.52336\ \mathrm{lb_{Pb}/lb}\,, \label{eq:app_c1_ex1} \\
+  c_{A,1\frac{1}{2}}(0.005\ \mathrm{m}) &= \frac{0.997}{1.905 \times 10^{-2}}\left(0.005\ \mathrm{m}\right) = 0.26168\ \mathrm{lb_{Pb}/lb}\,, \label{eq:app_c1_ex2}
+\end{align}
+}%
+with the complete spreadsheet table reproduced in Table~\ref{tab:app_case1}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Case 1 Supporting Spreadsheet Table: Linear Lead Concentration vs. Position $y$}
+  \label{tab:app_case1}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{8pt}
+  \footnotesize
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    \textbf{Position, $y$ (m)} & \textbf{$\frac{3}{4}\text{-in}$ $L$ (m)} & \textbf{$\frac{3}{4}\text{-in}$ $c_A$ ($\mathrm{lb_{Pb}/lb}$)} & \textbf{$1\frac{1}{2}\text{-in}$ $L$ (m)} & \textbf{$1\frac{1}{2}\text{-in}$ $c_A$ ($\mathrm{lb_{Pb}/lb}$)} \\
+    \midrule
+    0.000 & 0.009525 & 0.00000 & 0.019050 & 0.00000 \\
+    0.001 & 0.009525 & 0.10467 & 0.019050 & 0.05234 \\
+    0.002 & 0.009525 & 0.20934 & 0.019050 & 0.10467 \\
+    0.003 & 0.009525 & 0.31402 & 0.019050 & 0.15701 \\
+    0.004 & 0.009525 & 0.41869 & 0.019050 & 0.20934 \\
+    0.005 & 0.009525 & 0.52336 & 0.019050 & 0.26168 \\
+    0.006 & 0.009525 & 0.62803 & 0.019050 & 0.31402 \\
+    0.007 & 0.009525 & 0.73270 & 0.019050 & 0.36635 \\
+    0.008 & 0.009525 & 0.83738 & 0.019050 & 0.41869 \\
+    0.009 & 0.009525 & 0.94205 & 0.019050 & 0.47102 \\
+    0.009525 (Wall) & 0.009525 & 0.99700 & 0.019050 & 0.49850 \\
+    0.010 & ---$^\dagger$ & (1.04672)$^\dagger$ & 0.019050 & 0.52336 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ In \texttt{Case 1} row~37 of the supporting workbook, $y = 0.010\ \mathrm{m}$ exceeds the $\frac{3}{4}\text{-in}$ inner wall radius ($L = 0.009525\ \mathrm{m}$) and lies inside the solid pipe wall; physical fluid values terminate at $y = L$ ($c_A = 0.99700\ \mathrm{lb_{Pb}/lb}$).}
+\end{table}
+
+For Case~3 (\texttt{Case 3} worksheet, cells \texttt{A10:X21}), at each wall distance $y \in [0, 0.0020\ \mathrm{m}]$ and axial distance $x \in [0.5, 10.5\ \mathrm{m}]$, the spreadsheet evaluates local effective velocity parameter $v_{\max}(y)$ and concentration $c_A(x,y)$ according to
+{\small
+\begin{align}
+  v_{\max}(y) &= \frac{v_x}{1 - \left(y / L\right)^2}
+  \quad\Longrightarrow\quad
+  v_{\max}(0.0002\ \mathrm{m}) = \frac{0.030734}{1 - \left(0.0002 / 0.009525\right)^2} = 0.030748\ \mathrm{m/s}\,, \label{eq:app_vxmax} \\
+  c_A(6.5\ \mathrm{m}, 0.0002\ \mathrm{m}) &= 0.997\,\operatorname{erfc}\!\left(\frac{0.0002}{\sqrt{4\left(4.46 \times 10^{-10}\right)\left(6.5 / 0.030748\right)}}\right)
+  = 0.997\,\operatorname{erfc}\!\left(0.3257\right) = 0.6432\ \mathrm{lb_{Pb}/lb}\,. \label{eq:app_c3_ex}
+\end{align}
+}%
+Table~\ref{tab:app_case3} tabulates the near-wall Case~3 concentration matrix across representative axial stations for both the baseline velocity ($v_x = 0.030734\ \mathrm{m/s}$) and the elevated-velocity case ($v_x = 0.1000\ \mathrm{m/s}$ saved in cell \texttt{B7} of the \texttt{Case 3} worksheet).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Case 3 Supporting Spreadsheet Matrix: Near-Wall $c_A(x,y)$ ($\mathrm{lb_{Pb}/lb}$) for a $\frac{3}{4}\text{-in}$ Lead Pipe}
+  \label{tab:app_case3}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{4.8pt}
+  \scriptsize
+  \begin{tabular}{@{}rrrrrrrrr@{}}
+    \toprule
+    \textbf{$y$ (mm)} & \textbf{$v_{\max}$ (m/s)} & \textbf{$x = 0.5\ \mathrm{m}$} & \textbf{$x = 1.5\ \mathrm{m}$} & \textbf{$x = 3.0\ \mathrm{m}$} & \textbf{$x = 5.0\ \mathrm{m}$} & \textbf{$x = 6.5\ \mathrm{m}$} & \textbf{$x = 8.5\ \mathrm{m}$} & \textbf{$x = 10.5\ \mathrm{m}$} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textit{Panel A: Baseline Household Demand Velocity ($v_x = 0.030734\ \mathrm{m/s}$)}} \\
+    0.00 & 0.030734 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 \\
+    0.20 & 0.030748 & 0.0965 & 0.3367 & 0.4963 & 0.5977 & 0.6432 & 0.6851 & 0.7149 \\
+    0.40 & 0.030789 & $8.86 \times 10^{-4}$ & 0.0548 & 0.1743 & 0.2924 & 0.3556 & 0.4190 & 0.4669 \\
+    0.60 & 0.030857 & $6.00 \times 10^{-7}$ & 0.0039 & 0.0415 & 0.1142 & 0.1658 & 0.2254 & 0.2753 \\
+    0.80 & 0.030953 & $2.65 \times 10^{-11}$ & $1.19 \times 10^{-4}$ & 0.0065 & 0.0350 & 0.0643 & 0.1057 & 0.1454 \\
+    1.00 & 0.031077 & $6.96 \times 10^{-17}$ & $1.44 \times 10^{-6}$ & $6.53 \times 10^{-4}$ & 0.0083 & 0.0205 & 0.0428 & 0.0683 \\
+    1.20 & 0.031230 & $9.98 \times 10^{-24}$ & $6.71 \times 10^{-9}$ & $4.13 \times 10^{-5}$ & 0.0015 & 0.0053 & 0.0148 & 0.0283 \\
+    1.40 & 0.031413 & $< 10^{-30}$ & $1.17 \times 10^{-11}$ & $1.61 \times 10^{-6}$ & $2.02 \times 10^{-4}$ & 0.0011 & 0.0044 & 0.0103 \\
+    1.60 & 0.031627 & $< 10^{-30}$ & $7.29 \times 10^{-15}$ & $3.78 \times 10^{-8}$ & $2.03 \times 10^{-5}$ & $1.86 \times 10^{-4}$ & 0.0011 & 0.0033 \\
+    2.00 & 0.032152 & $< 10^{-30}$ & $1.08 \times 10^{-22}$ & $4.12 \times 10^{-12}$ & $7.85 \times 10^{-8}$ & $2.47 \times 10^{-6}$ & $3.80 \times 10^{-5}$ & $2.10 \times 10^{-4}$ \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textit{Panel B: Elevated Velocity Sensitivity Case ($v_x = 0.100000\ \mathrm{m/s}$, Saved State in Worksheet \texttt{Case 3})}} \\
+    0.00 & 0.100000 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 & 0.9970 \\
+    0.20 & 0.100044 & 0.0027 & 0.0835 & 0.2207 & 0.3425 & 0.4049 & 0.4661 & 0.5118 \\
+    0.40 & 0.100177 & $2.03 \times 10^{-9}$ & $5.36 \times 10^{-4}$ & 0.0143 & 0.0578 & 0.0961 & 0.1455 & 0.1902 \\
+    0.60 & 0.100398 & $2.21 \times 10^{-19}$ & $2.01 \times 10^{-7}$ & $2.37 \times 10^{-4}$ & 0.0044 & 0.0125 & 0.0289 & 0.0493 \\
+    0.80 & 0.100710 & $< 10^{-30}$ & $3.89 \times 10^{-12}$ & $9.18 \times 10^{-7}$ & $1.43 \times 10^{-4}$ & $8.53 \times 10^{-4}$ & 0.0035 & 0.0087 \\
+    1.00 & 0.101115 & $< 10^{-30}$ & $3.51 \times 10^{-18}$ & $7.87 \times 10^{-10}$ & $1.92 \times 10^{-6}$ & $2.96 \times 10^{-5}$ & $2.60 \times 10^{-4}$ & 0.0010 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{At the pipe inlet ($x = 0.0\ \mathrm{m}$, column~\texttt{C} in \texttt{Case 3}), division by $x = 0$ inside $\sqrt{4\mathcal{D}_{AB}x/v_{\max}}$ yields \texttt{\#DIV/0!} in raw Excel formulas; physically, the inlet boundary condition specifies $c_A(0,y) = 0$ for all $y > 0$.}
+\end{table}
+
+\end{document}
